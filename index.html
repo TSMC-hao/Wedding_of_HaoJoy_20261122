@@ -1,0 +1,581 @@
+```html
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hao Yu & Ruan Joy Wedding</title>
+    <!-- 引入 Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Noto+Serif+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        morandi: {
+                            brown: '#d4a373',
+                            green: '#8da399',
+                            bg: '#FDFCFB',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', '"Noto Serif TC"', 'serif'],
+                    },
+                    boxShadow: {
+                        'soft-glow': '0 15px 35px -5px rgba(212, 163, 115, 0.08), 0 5px 15px -3px rgba(0, 0, 0, 0.03)',
+                        'v-card': '0 20px 40px -5px rgba(141, 163, 153, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: "Cormorant Garamond", "Noto Serif TC", serif; background-color: #FDFCFB; color: #5a5a5a; }
+        
+        .glass-nav {
+            background: linear-gradient(to bottom, rgba(253, 252, 251, 0.9) 0%, rgba(253, 252, 251, 0) 100%);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+        
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #FDFCFB; }
+        ::-webkit-scrollbar-thumb { background: #e0cebe; border-radius: 10px; }
+
+        .v-card-border { position: relative; }
+        .v-card-border::before {
+            content: ''; position: absolute;
+            top: 8px; left: 8px; right: 8px; bottom: 8px;
+            border: 1px solid rgba(212, 163, 115, 0.2);
+            border-radius: 20px; pointer-events: none;
+        }
+        
+        @keyframes pulse-soft { 
+            0%, 100% { box-shadow: 0 0 0 0 rgba(212, 163, 115, 0.4); } 
+            50% { box-shadow: 0 0 0 10px rgba(212, 163, 115, 0); } 
+        }
+        .music-btn { transition: all 0.5s ease; border: 1px solid rgba(212, 163, 115, 0.3); }
+        .music-btn.playing { animation: pulse-soft 3s infinite; border-color: #d4a373; color: #d4a373; }
+        .music-btn:hover { transform: scale(1.05); }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none; border-color: #d4a373;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- 背景音樂播放器 -->
+    <div id="ytplayer" class="hidden"></div>
+    <button id="musicToggle" class="music-btn fixed bottom-8 right-8 z-50 w-14 h-14 bg-white/90 backdrop-blur rounded-full shadow-soft-glow flex items-center justify-center text-gray-400 focus:outline-none" onclick="toggleMusic()">
+        <i id="musicIcon" class="fas fa-music text-lg"></i>
+    </button>
+
+    <!-- 導航列 -->
+    <nav class="glass-nav fixed top-0 w-full z-40 pt-6 pb-12 px-6 md:px-12 transition-all duration-300" id="main-nav">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <a href="#" class="text-2xl tracking-widest text-morandi-brown font-serif whitespace-nowrap nav-link font-medium">H & J</a>
+            <div class="space-x-6 md:space-x-12 text-xs md:text-sm text-gray-700 tracking-[0.25em] uppercase hidden md:block font-medium drop-shadow-sm">
+                <a href="#about" class="hover:text-morandi-brown transition-colors whitespace-nowrap nav-link">關於我們</a>
+                <a href="#details" class="hover:text-morandi-brown transition-colors whitespace-nowrap nav-link">婚禮詳情</a>
+                <a href="#reply" class="hover:text-morandi-brown transition-colors whitespace-nowrap nav-link">邀請回函</a>
+            </div>
+            <div class="space-x-4 text-xs text-gray-700 tracking-widest uppercase md:hidden font-medium drop-shadow-sm">
+                <a href="#about" class="hover:text-morandi-brown transition-colors whitespace-nowrap nav-link">ABOUT</a>
+                <a href="#details" class="hover:text-morandi-brown transition-colors whitespace-nowrap nav-link">DETAILS</a>
+                <a href="#reply" class="hover:text-morandi-brown transition-colors whitespace-nowrap nav-link">REPLY</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首頁封面 -->
+    <header id="top" class="relative w-full h-screen overflow-hidden bg-black flex flex-col items-center pt-[100px] md:pt-[120px] pb-12 md:pb-16">
+        <div class="absolute inset-0 w-full h-full z-0">
+            <img src="https://i.postimg.cc/wv6HYxTq/w-124.jpg" alt="Hao Yu & Ruan Joy Wedding Cover" class="w-full h-full object-cover object-center scale-[1.1] animate-[pulse_25s_ease-in-out_infinite_alternate]">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/50 pointer-events-none z-10"></div>
+        
+        <div class="relative z-20 w-full flex flex-col items-center justify-center px-4 text-center mt-2 md:mt-6">
+            <p class="text-[10px] sm:text-xs md:text-sm tracking-[0.2em] sm:tracking-[0.3em] md:tracking-[0.4em] text-white/90 mb-4 md:mb-6 font-light drop-shadow-md whitespace-nowrap">如果人生是一座巨大的遊樂場，我只想成為你最後坐上的那張長椅</p>
+            <h1 class="text-[8.5vw] sm:text-6xl md:text-7xl lg:text-[85px] font-serif tracking-wider text-white drop-shadow-lg leading-tight whitespace-nowrap w-full">Hao Yu & Ruan Joy</h1>
+        </div>
+        
+        <div class="relative z-20 mt-auto text-center flex flex-col items-center">
+            <p class="text-xl md:text-2xl tracking-[0.4em] font-light text-white mb-3 drop-shadow-md">2026 . 11 . 22</p>
+            <p class="text-[10px] md:text-xs tracking-[0.5em] text-white/80 uppercase font-light drop-shadow-md">Wedding Invitation</p>
+        </div>
+    </header>
+
+    <!-- 關於我們 & 計時器 -->
+    <section id="about" class="py-24 px-4 relative bg-morandi-bg">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <p class="text-[10px] tracking-[0.4em] text-morandi-brown/70 uppercase mb-4">Counting Down</p>
+                <h2 class="text-2xl md:text-3xl font-serif text-gray-700 tracking-[0.15em]">見證時刻倒數</h2>
+            </div>
+
+            <div class="flex justify-center items-center mb-20 gap-1 sm:gap-2 md:gap-4 flex-nowrap w-full overflow-hidden">
+                <div class="bg-white rounded-2xl md:rounded-3xl shadow-soft-glow p-2 md:p-6 flex flex-col items-center justify-center w-[65px] h-[85px] sm:w-[80px] sm:h-[100px] md:w-[120px] md:h-[140px] shrink-0">
+                    <span class="text-2xl sm:text-3xl md:text-5xl font-serif text-morandi-brown mb-1" id="timer-days">00</span>
+                    <span class="text-[8px] sm:text-[9px] md:text-[10px] text-gray-400 tracking-widest uppercase">Days</span>
+                </div>
+                <div class="w-[1px] h-10 sm:h-12 md:h-16 bg-gradient-to-b from-transparent via-morandi-brown/30 to-transparent shrink-0"></div>
+                
+                <div class="bg-white rounded-2xl md:rounded-3xl shadow-soft-glow p-2 md:p-6 flex flex-col items-center justify-center w-[65px] h-[85px] sm:w-[80px] sm:h-[100px] md:w-[120px] md:h-[140px] shrink-0">
+                    <span class="text-2xl sm:text-3xl md:text-5xl font-serif text-morandi-brown mb-1" id="timer-hours">00</span>
+                    <span class="text-[8px] sm:text-[9px] md:text-[10px] text-gray-400 tracking-widest uppercase">Hours</span>
+                </div>
+                <div class="w-[1px] h-10 sm:h-12 md:h-16 bg-gradient-to-b from-transparent via-morandi-brown/30 to-transparent shrink-0"></div>
+                
+                <div class="bg-white rounded-2xl md:rounded-3xl shadow-soft-glow p-2 md:p-6 flex flex-col items-center justify-center w-[65px] h-[85px] sm:w-[80px] sm:h-[100px] md:w-[120px] md:h-[140px] shrink-0">
+                    <span class="text-2xl sm:text-3xl md:text-5xl font-serif text-morandi-brown mb-1" id="timer-minutes">00</span>
+                    <span class="text-[8px] sm:text-[9px] md:text-[10px] text-gray-400 tracking-widest uppercase">Mins</span>
+                </div>
+                <div class="w-[1px] h-10 sm:h-12 md:h-16 bg-gradient-to-b from-transparent via-morandi-brown/30 to-transparent shrink-0"></div>
+                
+                <div class="bg-white rounded-2xl md:rounded-3xl shadow-soft-glow p-2 md:p-6 flex flex-col items-center justify-center w-[65px] h-[85px] sm:w-[80px] sm:h-[100px] md:w-[120px] md:h-[140px] shrink-0">
+                    <span class="text-2xl sm:text-3xl md:text-5xl font-serif text-morandi-brown mb-1" id="timer-seconds">00</span>
+                    <span class="text-[8px] sm:text-[9px] md:text-[10px] text-gray-400 tracking-widest uppercase">Secs</span>
+                </div>
+            </div>
+
+            <div class="max-w-2xl mx-auto text-center space-y-10 text-sm md:text-base text-gray-400 tracking-[0.15em] leading-loose">
+                <p class="italic text-morandi-brown font-serif text-base md:text-lg">
+                    「在喧囂的遊樂場裡奔跑了許久，<br>
+                    我們終於在彼此身邊停下腳步。」
+                </p>
+                <p>
+                    在那一天<br>
+                    我們決定不再追逐下一個設施的驚喜<br>
+                    而是並肩坐下，將往後的日常風景，都收納成最安靜、也最深長的浪漫。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 婚禮詳情 -->
+    <section id="details" class="py-24 px-4">
+        <div class="max-w-md mx-auto">
+            <div class="bg-white rounded-[32px] shadow-v-card p-10 v-card-border text-center relative overflow-hidden">
+                <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-20 h-[2px] bg-gradient-to-r from-transparent via-morandi-brown/40 to-transparent"></div>
+                
+                <p class="text-[10px] tracking-[0.3em] text-morandi-brown/70 uppercase mb-4">Wedding Details</p>
+                <h3 class="text-3xl font-serif text-gray-700 tracking-[0.1em] mb-10">婚禮資訊</h3>
+
+                <div class="space-y-8">
+                    <div>
+                        <p class="text-lg md:text-xl tracking-[0.2em] text-gray-700 font-serif">2026.11.22</p>
+                        <p class="text-xs text-gray-400 tracking-widest mt-2 uppercase">Sunday</p>
+                    </div>
+
+                    <div class="w-12 h-px bg-gray-200 mx-auto"></div>
+
+                    <div class="flex justify-center gap-10 text-gray-600 tracking-wider">
+                        <div class="text-center">
+                            <p class="text-xl font-serif text-morandi-brown">10:30</p>
+                            <p class="text-xs mt-2 tracking-widest text-gray-400">誓言見證</p>
+                        </div>
+                        <div class="w-px h-12 bg-gray-200"></div>
+                        <div class="text-center">
+                            <p class="text-xl font-serif text-morandi-brown">11:30</p>
+                            <p class="text-xs mt-2 tracking-widest text-gray-400">午宴入場</p>
+                        </div>
+                    </div>
+
+                    <div class="w-12 h-px bg-gray-200 mx-auto"></div>
+
+                    <div>
+                        <p class="text-lg tracking-[0.15em] text-gray-700 mb-2 whitespace-nowrap">臺中國家歌劇院 <span class="text-morandi-brown ml-1">5樓 VVG</span></p>
+                        <p class="text-xs text-gray-400 mb-6 tracking-widest leading-relaxed whitespace-nowrap">臺中市西屯區惠來路二段101號</p>
+                        <a href="https://maps.app.goo.gl/hrexECJ5FZXHg4U8A?g_st=ic" target="_blank" class="inline-block px-8 py-3 border border-morandi-brown/50 text-morandi-brown rounded-full text-xs tracking-widest hover:bg-morandi-brown hover:text-white transition-all duration-300">
+                            開啟地圖導航
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 交通指引 -->
+            <div class="mt-6">
+                <details class="group bg-white rounded-[20px] shadow-sm border border-gray-100 overflow-hidden cursor-pointer">
+                    <summary class="px-8 py-5 flex justify-between items-center text-gray-600 font-medium tracking-widest outline-none text-sm">
+                        <span>交通指引與周邊景點</span>
+                        <i class="fas fa-chevron-down text-morandi-brown transition-transform duration-300 group-open:rotate-180"></i>
+                    </summary>
+                    <div class="px-8 pb-8 pt-2 text-xs md:text-sm text-gray-600 space-y-6 leading-loose tracking-wider">
+                        <div>
+                            <h4 class="text-morandi-brown font-medium mb-3 tracking-widest">詳細交通與停車指引 <span class="text-[10px] uppercase ml-1">Transportation</span></h4>
+                            <div class="mb-5">
+                                <span class="font-medium text-gray-700 block mb-1">1. 大眾運輸</span>
+                                <ul class="list-disc pl-5 space-y-2 text-gray-500">
+                                    <li>高鐵臺中站：搭乘 161 號公車 至「歌劇院站」</li>
+                                    <li>臺中火車站：搭乘 300~308 號公車 至「新光/遠百」</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <span class="font-medium text-gray-700 block mb-1">2. 開車族周邊停車</span>
+                                <ul class="list-disc pl-5 space-y-2 text-gray-500">
+                                    <li>歌劇院 B1 / 惠來立體 <span class="text-xs text-gray-400">（步行 0-5 分鐘）</span></li>
+                                    <li>朝富 / 惠順 / 惠安 / 市政公園 <span class="text-xs text-gray-400">（步行 1-8 分鐘）</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-gray-50">
+                            <span class="text-morandi-brown font-medium block mb-3 tracking-widest">周邊順遊推薦</span>
+                            <span class="whitespace-nowrap mr-3 text-gray-500">#秋紅谷生態公園</span>
+                            <span class="whitespace-nowrap mr-3 text-gray-500">#勤美誠品綠園道</span>
+                            <span class="whitespace-nowrap mr-3 text-gray-500">#分子藥局</span>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- 邀請回函 -->
+    <section id="reply" class="py-24 px-4 bg-white relative">
+        <div class="max-w-2xl mx-auto">
+            <div class="text-center mb-14">
+                <p class="text-[10px] tracking-[0.4em] text-morandi-brown/70 uppercase mb-4">Invitation Reply</p>
+                <h2 class="text-3xl font-serif text-gray-700 tracking-[0.15em] mb-2">邀請回函</h2>
+            </div>
+
+            <div class="bg-morandi-bg/30 rounded-[32px] p-6 md:p-12 border border-gray-50">
+                <form id="rsvp-form">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <label class="block mb-2 text-sm"><span class="text-gray-600 tracking-widest">姓名</span> <span class="text-[10px] tracking-widest text-morandi-brown/70 ml-2 uppercase">Name</span></label>
+                            <input type="text" name="entry.1730415577" required class="w-full border-b border-gray-200 pb-2 bg-transparent text-gray-700 transition-colors focus:border-morandi-brown">
+                        </div>
+                        <div>
+                            <label class="block mb-2 text-sm"><span class="text-gray-600 tracking-widest">聯絡電話</span> <span class="text-[10px] tracking-widest text-morandi-brown/70 ml-2 uppercase">Phone</span></label>
+                            <input type="tel" name="entry.335032078" required class="w-full border-b border-gray-200 pb-2 bg-transparent text-gray-700 transition-colors focus:border-morandi-brown">
+                        </div>
+                    </div>
+
+                    <div class="mb-8">
+                        <label class="block mb-2 text-sm"><span class="text-gray-600 tracking-widest">電子信箱</span> <span class="text-[10px] tracking-widest text-morandi-brown/70 ml-2 uppercase">Email</span></label>
+                        <input type="email" name="entry.160690964" class="w-full border-b border-gray-200 pb-2 bg-transparent text-gray-700 transition-colors focus:border-morandi-brown">
+                    </div>
+
+                    <div class="mb-8">
+                        <label class="block mb-2 text-sm"><span class="text-gray-600 tracking-widest">您是哪方的親友</span> <span class="text-[10px] tracking-widest text-morandi-brown/70 ml-2 uppercase">Relation</span></label>
+                        <div class="relative">
+                            <select name="entry.2000952327" required class="w-full border-b border-gray-200 pb-2 bg-transparent text-gray-700 appearance-none cursor-pointer focus:border-morandi-brown">
+                                <option value="" disabled selected>請選擇</option>
+                                <option value="新郎親戚">新郎親戚</option>
+                                <option value="新郎好友">新郎好友</option>
+                                <option value="新郎同事">新郎同事</option>
+                                <option value="新娘親戚">新娘親戚</option>
+                                <option value="新娘好友">新娘好友</option>
+                                <option value="新娘同事">新娘同事</option>
+                            </select>
+                            <i class="fas fa-angle-down absolute right-0 top-1/2 transform -translate-y-1/2 text-gray-300 pointer-events-none"></i>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <label class="block mb-2 text-sm"><span class="text-gray-600 tracking-widest">出席證婚 (10:30)</span> <span class="text-[10px] tracking-widest text-morandi-brown/70 ml-2 uppercase">Ceremony</span></label>
+                            <div class="relative">
+                                <select name="entry.2078064751" id="ceremony-select" required class="w-full border-b border-gray-200 pb-2 bg-transparent text-gray-700 appearance-none cursor-pointer focus:border-morandi-brown">
+                                    <option value="" disabled selected>請選擇</option>
+                                    <option value="是">是</option>
+                                    <option value="否">否</option>
+                                </select>
+                                <i class="fas fa-angle-down absolute right-0 top-1/2 transform -translate-y-1/2 text-gray-300 pointer-events-none"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block mb-2 text-sm"><span class="text-gray-600 tracking-widest">出席午宴 (11:30)</span> <span class="text-[10px] tracking-widest text-morandi-brown/70 ml-2 uppercase">Banquet</span></label>
+                            <div class="relative">
+                                <select name="entry.380394108" id="banquet-select" required class="w-full border-b border-gray-200 pb-2 bg-transparent text-gray-700 appearance-none cursor-pointer focus:border-morandi-brown">
+                                    <option value="" disabled selected>請選擇</option>
+                                    <option value="是">是</option>
+                                    <option value="否">否</option>
+                                </select>
+                                <i class="fas fa-angle-down absolute right-0 top-1/2 transform -translate-y-1/2 text-gray-300 pointer-events-none"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="attendee-details" class="transition-all duration-500 overflow-hidden">
+                        <div class="grid grid-cols-3 gap-6 mb-8">
+                            <div>
+                                <label class="block mb-2 text-xs md:text-sm text-gray-600 tracking-widest">總人數</label>
+                                <input type="number" name="entry.34996828" min="0" placeholder="含自己" class="w-full border-b border-gray-200 pb-2 bg-transparent text-gray-700 text-center focus:border-morandi-brown">
+                            </div>
+                            <div>
+                                <label class="block mb-2 text-xs md:text-sm text-gray-600 tracking-widest">兒童椅</label>
+                                <input type="number" name="entry.263695070" min="0" placeholder="數量" class="w-full border-b border-gray-200 pb-2 bg-transparent text-gray-700 text-center focus:border-morandi-brown">
+                            </div>
+                            <div>
+                                <label class="block mb-2 text-xs md:text-sm text-gray-600 tracking-widest">素食人數</label>
+                                <input type="number" name="entry.6098935" min="0" placeholder="數量" class="w-full border-b border-gray-200 pb-2 bg-transparent text-gray-700 text-center focus:border-morandi-brown">
+                            </div>
+                        </div>
+
+                        <div class="mb-8">
+                            <label class="block mb-2 text-sm"><span class="text-gray-600 tracking-widest">喜帖需求</span> <span class="text-[10px] tracking-widest text-morandi-brown/70 ml-2 uppercase">Invitation</span></label>
+                            <div class="relative">
+                                <select name="entry.1435884235" class="w-full border-b border-gray-200 pb-2 bg-transparent text-gray-700 appearance-none cursor-pointer focus:border-morandi-brown">
+                                    <option value="" disabled selected>請選擇</option>
+                                    <option value="紙本喜帖">紙本喜帖</option>
+                                    <option value="電子喜帖">電子喜帖</option>
+                                    <option value="兩個我都要">兩個我都要</option>
+                                    <option value="不需要，我都記住了">不需要，我都記住了</option>
+                                </select>
+                                <i class="fas fa-angle-down absolute right-0 top-1/2 transform -translate-y-1/2 text-gray-300 pointer-events-none"></i>
+                            </div>
+                        </div>
+
+                        <div class="mb-10">
+                            <label class="block mb-2 text-sm"><span class="text-gray-600 tracking-widest">喜帖寄送地址</span> <span class="text-[10px] tracking-widest text-morandi-brown/70 ml-2 uppercase">Address</span></label>
+                            <input type="text" name="entry.1534252994" placeholder="含郵遞區號" class="w-full border-b border-gray-200 pb-2 bg-transparent text-gray-700 focus:border-morandi-brown">
+                        </div>
+                    </div>
+
+                    <button id="submit-btn" type="submit" class="w-full bg-[#E8DCCB] text-gray-700 tracking-[0.2em] py-4 rounded-xl shadow-sm hover:bg-[#d4a373] hover:text-white hover:shadow-md transition-all duration-300 text-sm mt-4">
+                        送出回函
+                    </button>
+                </form>
+
+                <!-- 成功送出的提示畫面 (加入 LINE 引導) -->
+                <div id="success-msg" class="hidden text-center py-10 md:py-16 animate-[fadeIn_0.8s_ease-in-out]">
+                    <div class="inline-block bg-morandi-green/10 p-4 rounded-full mb-6 text-morandi-green">
+                        <i class="fas fa-check text-3xl"></i>
+                    </div>
+                    <p class="text-3xl md:text-4xl text-morandi-green mb-4 font-serif">Thank You</p>
+                    <p class="text-gray-500 tracking-widest leading-loose text-sm md:text-base mb-8">
+                        已收到您的回覆<br>期待在婚禮當天與您相見！
+                    </p>
+                    
+                    <!-- 官方 LINE 引導區塊 -->
+                    <div class="border-t border-gray-100 pt-8 mt-4 mx-auto max-w-sm">
+                        <p class="text-morandi-brown tracking-widest mb-3 font-medium">✨ 接下來，請完成最後一步 ✨</p>
+                        <p class="text-xs text-gray-400 tracking-widest leading-loose mb-8">
+                            為方便後續聯繫與發送婚禮最新消息<br>請務必點擊下方按鈕加入我們的官方 LINE
+                        </p>
+                        <a href="https://lin.ee/6qUnCt6" target="_blank" class="inline-flex items-center justify-center gap-3 bg-[#06C755] text-white px-8 py-4 rounded-full hover:bg-[#05b34c] transition-colors shadow-md tracking-widest text-sm font-medium w-full md:w-auto">
+                            <i class="fab fa-line text-2xl"></i> 點我加入官方 LINE
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 客服與官方 LINE -->
+    <section class="py-24 px-4 bg-white text-center border-t border-gray-50">
+        <p class="text-[10px] tracking-[0.4em] text-morandi-brown/50 uppercase mb-4">Customer Service</p>
+        <h2 class="text-2xl font-serif text-gray-700 tracking-[0.15em] mb-4">我是婚禮小幫手</h2>
+        <p class="text-xs text-gray-400 tracking-widest mb-10 leading-loose">有任何疑問或需要即時協助，<br class="md:hidden">歡迎點擊或掃碼加入官方 LINE 與我們聯繫。</p>
+        
+        <a href="https://lin.ee/6qUnCt6" target="_blank" class="inline-block group">
+            <div class="bg-white p-2 rounded-[32px] shadow-soft-glow mb-6 transition-transform duration-500 group-hover:-translate-y-2 inline-block">
+                <img src="https://qr-official.line.me/gs/M_143erxxs_GW.png?oat_content=qr" alt="LINE QR Code" class="w-48 h-48 md:w-56 md:h-56 object-contain rounded-3xl">
+            </div>
+            <p class="text-[10px] text-morandi-brown/60 tracking-[0.3em] uppercase group-hover:text-morandi-brown transition-colors">點擊直接加入</p>
+        </a>
+    </section>
+
+    <footer class="bg-white py-12 text-center pb-24">
+        <h2 class="font-serif text-xl text-gray-300 mb-2 tracking-widest">H & J</h2>
+        <p class="text-[10px] text-gray-300 tracking-[0.2em] uppercase">2026 Hao Yu & Ruan Joy Wedding</p>
+    </footer>
+
+    <script>
+        // 1. 平滑滾動
+        document.querySelectorAll('.nav-link').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+
+                e.preventDefault();
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const navHeight = document.getElementById('main-nav').offsetHeight;
+                    const elementPosition = targetElement.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - navHeight;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // 2. 倒數計時器
+        const targetDate = new Date("November 22, 2026 10:30:00").getTime();
+        function updateTimer() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                document.getElementById("timer-days").innerText = "00";
+                document.getElementById("timer-hours").innerText = "00";
+                document.getElementById("timer-minutes").innerText = "00";
+                document.getElementById("timer-seconds").innerText = "00";
+                return;
+            }
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("timer-days").innerText = days.toString();
+            document.getElementById("timer-hours").innerText = hours.toString();
+            document.getElementById("timer-minutes").innerText = minutes.toString();
+            document.getElementById("timer-seconds").innerText = seconds.toString();
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // 3. YouTube 音樂精準循環與滑動觸發播放
+        var player;
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('ytplayer', {
+                height: '0', width: '0', videoId: 'yIzyS9yrgag',
+                playerVars: { 
+                    'autoplay': 1, 
+                    'start': 36, 
+                    'playsinline': 1 
+                },
+                events: { 
+                    'onReady': onPlayerReady,
+                    'onStateChange': onPlayerStateChange
+                }
+            });
+        }
+        
+        function onPlayerReady(event) { 
+            event.target.mute(); 
+            event.target.playVideo(); 
+        }
+
+        function onPlayerStateChange(event) {
+            if (event.data === YT.PlayerState.ENDED) {
+                player.seekTo(37); 
+                player.playVideo(); 
+            }
+        }
+
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        let isPlaying = false;
+        let userInteracted = false;
+        const musicBtn = document.getElementById('musicToggle');
+
+        const unlockAudio = function() {
+            if(!userInteracted && player && typeof player.unMute === 'function') {
+                player.unMute();
+                player.setVolume(50); 
+                if (player.getPlayerState() !== 1) player.playVideo();
+                
+                isPlaying = true;
+                userInteracted = true;
+                musicBtn.classList.add('playing');
+                musicBtn.classList.replace('text-gray-400', 'text-morandi-brown');
+                
+                window.removeEventListener('scroll', unlockAudio);
+                window.removeEventListener('touchstart', unlockAudio);
+                document.body.removeEventListener('click', unlockAudio);
+            }
+        };
+
+        window.addEventListener('scroll', unlockAudio, { once: true });
+        window.addEventListener('touchstart', unlockAudio, { once: true });
+        document.body.addEventListener('click', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            userInteracted = true; 
+            if (player && typeof player.getPlayerState === 'function') {
+                if (isPlaying) {
+                    player.pauseVideo();
+                    musicBtn.classList.remove('playing');
+                    musicBtn.classList.replace('text-morandi-brown', 'text-gray-400');
+                    isPlaying = false;
+                } else {
+                    player.unMute();
+                    player.playVideo();
+                    musicBtn.classList.add('playing');
+                    musicBtn.classList.replace('text-gray-400', 'text-morandi-brown');
+                    isPlaying = true;
+                }
+            }
+        }
+
+        // 4. 表單互動：不出席時隱藏細節
+        const ceremonySelect = document.getElementById('ceremony-select');
+        const banquetSelect = document.getElementById('banquet-select');
+        const attendeeDetails = document.getElementById('attendee-details');
+
+        function updateDetailsVisibility() {
+            if (ceremonySelect.value === '否' && banquetSelect.value === '否') {
+                attendeeDetails.style.opacity = '0.3';
+                attendeeDetails.style.pointerEvents = 'none';
+            } else {
+                attendeeDetails.style.opacity = '1';
+                attendeeDetails.style.pointerEvents = 'auto';
+            }
+        }
+
+        ceremonySelect.addEventListener('change', updateDetailsVisibility);
+        banquetSelect.addEventListener('change', updateDetailsVisibility);
+
+        // 5. AJAX 背景送單技術
+        const form = document.getElementById('rsvp-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const successMsg = document.getElementById('success-msg');
+        
+        const GOOGLE_FORM_ACTION_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeLgMBTKpASXh_PKMJlDc5PLzrePPpgYUPXnDbvw7RGYeHWeA/formResponse';
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            submitBtn.innerText = '傳送中...';
+            submitBtn.disabled = true;
+
+            const formData = new FormData(form);
+            const data = new URLSearchParams(formData);
+
+            fetch(GOOGLE_FORM_ACTION_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: data
+            }).then(() => {
+                form.style.display = 'none';
+                successMsg.style.display = 'block';
+                
+                // 動畫顯示後，稍微滑動讓賓客能清楚看到 LINE 加入按鈕
+                setTimeout(() => {
+                    const replySection = document.getElementById('reply');
+                    const navHeight = document.getElementById('main-nav').offsetHeight;
+                    window.scrollTo({
+                        top: replySection.offsetTop - navHeight + 100, // 多加一點往下滾動，讓按鈕在視角正中央
+                        behavior: 'smooth'
+                    });
+                }, 100);
+                
+            }).catch(error => {
+                console.error('Error!', error.message);
+                submitBtn.innerText = '送出失敗，請重試';
+                submitBtn.disabled = false;
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+```
